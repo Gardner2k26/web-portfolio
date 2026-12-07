@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0b">
+  <meta name="description" content="Hat Lab — original streetwear headwear and interactive custom hat design.">
+  <title>HAT LAB | Wear Your Vision</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900&family=DM+Sans:wght@400;500;600;700;800&family=Bebas+Neue&family=Permanent+Marker&family=Kaushan+Script&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/newark-hero.jpg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Hat Lab home">
+        <span>HAT</span><span>LAB.</span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button"
+        aria-expanded="false" aria-controls="nav-links"
+        aria-label="Open navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#home" class="active">Home</a>
+        <a href="#design">Design Your Hat</a>
+        <a href="#collection">Shop</a>
+        <a href="#shop">Collections</a>
+        <a href="#story">About</a>
+      </div>
+      <a class="nav-bag" href="#design" aria-label="Open the hat designer">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M3 5h2l2.3 11h11.5l2-8H6"
+            stroke="currentColor" stroke-width="1.7"
+            stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="9" cy="20" r="1.5" fill="currentColor"/>
+          <circle cx="18" cy="20" r="1.5" fill="currentColor"/>
+        </svg>
+      </a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-photo" aria-hidden="true"></div>
+      <div class="hero-gradient" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <p class="hero-kicker"><span>///</span> STREETWEAR HEADWEAR</p>
+          <h1 id="hero-title">WEAR YOUR<br><span>VISION.</span></h1>
+          <p class="hero-description">
+            Original headwear. Your vision, your style, your signature.
+          </p>
+          <div class="hero-buttons">
+            <a class="button button-orange" href="#collection">
+              Shop Collection <span aria-hidden="true">↗</span>
+            </a>
+            <a class="button button-outline" href="#design">
+              Design Your Hat <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-bottom">
+        <div class="container hero-bottom-content">
+          <span>ORIGINAL HEADWEAR. ORIGINAL STYLE.</span>
+          <a href="#collection">EXPLORE THE COLLECTION ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section collection-section" id="collection">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE COLLECTION</p>
+            <h2>FIND YOUR <span>FIT.</span></h2>
+          </div>
+          <a class="section-link" href="#shop">SHOP ALL HATS ↗</a>
+        </div>
+        <div class="category-grid">
+          <a class="category-card" href="#shop" data-category="baseball">
+            <img src="assets/baseball.jpg" alt="Black Hat Lab baseball cap" loading="lazy">
+            <div class="category-info">
+              <div>
+                <h3>BASEBALL CAPS</h3>
+                <p>A timeless everyday fit.</p>
+              </div>
+              <span aria-hidden="true">↗</span>
+            </div>
+          </a>
+          <a class="category-card" href="#shop" data-category="trucker">
+            <img src="assets/trucker.jpg" alt="Cream and black trucker hat" loading="lazy">
+            <div class="category-info">
+              <div>
+                <h3>TRUCKER HATS</h3>
+                <p>Breathable and versatile.</p>
+              </div>
+              <span aria-hidden="true">↗</span>
+            </div>
+          </a>
+          <a class="category-card" href="#shop" data-category="dad">
+            <img src="assets/dad.jpg" alt="Relaxed dad hat" loading="lazy">
+            <div class="category-info">
+              <div>
+                <h3>DAD HATS</h3>
+                <p>A relaxed, laid-back style.</p>
+              </div>
+              <span aria-hidden="true">↗</span>
+            </div>
+          </a>
+          <a class="category-card" href="#shop" data-category="fitted">
+            <img src="assets/fitted.jpg" alt="Black flat-brim fitted hat" loading="lazy">
+            <div class="category-info">
+              <div>
+                <h3>FITTED HATS</h3>
+                <p>A clean, structured look.</p>
+              </div>
+              <span aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shop-section" id="shop">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">DISCOVER THE DROP</p>
+            <h2>SHOP THE <span>COLLECTION.</span></h2>
+          </div>
+          <p class="section-aside">FOUR STYLES. ENDLESS POSSIBILITIES.</p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter hats by style">
+          <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All Hats</button>
+          <button class="filter-button" type="button" data-filter="baseball" aria-pressed="false">Baseball</button>
+          <button class="filter-button" type="button" data-filter="trucker" aria-pressed="false">Trucker</button>
+          <button class="filter-button" type="button" data-filter="dad" aria-pressed="false">Dad Hats</button>
+          <button class="filter-button" type="button" data-filter="fitted" aria-pressed="false">Fitted</button>
+        </div>
+        <p class="result-count" id="result-count" role="status" aria-live="polite"></p>
+        <div class="product-grid" id="product-grid"></div>
+      </div>
+    </section>
+
+    <section class="section design-section" id="design">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE CUSTOM STUDIO</p>
+            <h2>MAKE IT <span>YOURS.</span></h2>
+          </div>
+          <p class="section-aside">YOUR STYLE. YOUR DESIGN.</p>
+        </div>
+
+        <div class="design-layout">
+          <div class="design-preview">
+            <p class="preview-top">LIVE EMBROIDERY PREVIEW</p>
+            <div class="preview-stage" id="preview-stage"
+              role="img" aria-label="Blank black fitted hat">
+              <img id="preview-image"
+                src="assets/mockups/fitted-black.png"
+                alt="" width="900" height="675">
+
+              <svg class="embroidery-overlay" viewBox="0 0 900 675"
+                preserveAspectRatio="xMidYMid meet"
+                aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <filter id="thread-texture" x="-10%" y="-15%" width="120%" height="130%">
+                    <feTurbulence type="fractalNoise" baseFrequency=".35"
+                      numOctaves="2" seed="5" result="grain"/>
+                    <feDisplacementMap in="SourceGraphic" in2="grain"
+                      scale="1.15" xChannelSelector="R" yChannelSelector="G"/>
+                  </filter>
+                </defs>
+                <g id="embroidery-group" class="embroidery-group">
+                  <text id="embroidery-shadow" class="embroidery-shadow"
+                    x="430" y="290" text-anchor="middle"></text>
+                  <text id="embroidery-stitch" class="embroidery-stitch"
+                    x="430" y="290" text-anchor="middle"></text>
+                  <text id="embroidery-text" class="embroidery-text"
+                    x="430" y="290" text-anchor="middle"
+                    filter="url(#thread-texture)"></text>
+                </g>
+              </svg>
+            </div>
+            <div class="preview-bottom">
+              <span>HAT LAB / CUSTOM SERIES</span>
+              <span id="preview-label">Black fitted hat</span>
+            </div>
+          </div>
+
+          <form class="design-controls" id="designer-form">
+            <p class="control-step">01 / BUILD YOUR LOOK</p>
+            <h3>DESIGN YOUR HAT.</h3>
+
+            <label for="hat-style">Choose Hat Style</label>
+            <select id="hat-style" name="hat-style">
+              <option value="fitted">Fitted Hat</option>
+              <option value="baseball">Baseball Cap</option>
+              <option value="trucker">Trucker Hat</option>
+              <option value="dad">Dad Hat</option>
+            </select>
+
+            <fieldset class="color-options-fieldset">
+              <legend>Choose Hat Color</legend>
+              <div class="color-options">
+                <label class="color-option">
+                  <input type="radio" name="hat-color" value="black" checked>
+                  <span class="color-swatch swatch-black" aria-hidden="true"></span>
+                  <span>Black</span>
+                </label>
+                <label class="color-option">
+                  <input type="radio" name="hat-color" value="cream">
+                  <span class="color-swatch swatch-cream" aria-hidden="true"></span>
+                  <span>Cream</span>
+                </label>
+                <label class="color-option">
+                  <input type="radio" name="hat-color" value="olive">
+                  <span class="color-swatch swatch-olive" aria-hidden="true"></span>
+                  <span>Olive</span>
+                </label>
+                <label class="color-option">
+                  <input type="radio" name="hat-color" value="rust">
+                  <span class="color-swatch swatch-rust" aria-hidden="true"></span>
+                  <span>Rust</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <label for="hat-font">Choose Font Style</label>
+            <select id="hat-font" name="hat-font">
+              <option value="bebas">Bold Sans</option>
+              <option value="marker">Brush Marker</option>
+              <option value="signature">Signature</option>
+            </select>
+
+            <label for="hat-text">Custom Front Text <small>(12 characters maximum)</small></label>
+            <input id="hat-text" name="hat-text" type="text"
+              maxlength="12" placeholder="Enter your text"
+              autocomplete="off">
+
+            <div class="range-header">
+              <label for="hat-size">Embroidery Size</label>
+              <output for="hat-size" id="size-value">50%</output>
+            </div>
+            <input id="hat-size" class="size-slider" name="hat-size"
+              type="range" min="20" max="100" value="50" step="5"
+              aria-label="Embroidery size">
+            <div class="range-ends">
+              <span>SMALL</span>
+              <span>LARGE</span>
+            </div>
+
+            <div class="design-buttons">
+              <button class="button button-orange" id="save-design" type="button">
+                Save My Design <span aria-hidden="true">↗</span>
+              </button>
+              <button class="button button-outline" type="reset">Reset</button>
+            </div>
+
+            <p class="designer-feedback" id="designer-feedback"
+              role="status" aria-live="polite">
+              Choose a style, font, size, and custom text.
+            </p>
+            <p class="designer-note">
+              Visual embroidery simulation. Designs are saved in this browser.
+              No orders or payments are processed.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section story-section" id="story">
+      <div class="container story-layout">
+        <div class="story-visual">
+          <img src="assets/fitted.jpg" alt="Black Hat Lab fitted cap" loading="lazy">
+          <span>ORIGINAL BY DESIGN.</span>
+        </div>
+        <div class="story-content">
+          <p class="eyebrow">THE BRAND CONCEPT</p>
+          <h2>MADE TO <span>STAND OUT.</span></h2>
+          <p>
+            HAT LAB is an original streetwear concept built around
+            individuality, creativity, and personal style.
+          </p>
+          <p>
+            From everyday baseball caps to structured fitted hats,
+            the collection brings together timeless headwear silhouettes
+            and modern design.
+          </p>
+          <a class="story-link" href="#design">CREATE YOUR OWN ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer" id="contact">
+      <div class="container">
+        <div class="footer-main">
+          <div>
+            <p class="eyebrow">WHAT'S YOUR STYLE?</p>
+            <h2>REP YOUR <span>LOOK.</span></h2>
+            <a class="button button-orange" href="#design">
+              Start Designing <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div class="footer-logo">HAT<span>LAB.</span></div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span id="year"></span> HAT LAB / ORIGINAL DESIGN CONCEPT</span>
+          <span>STREETWEAR HEADWEAR</span>
+          <a href="#home">BACK TO TOP ↑</a>
+        </div>
+        <p class="designer-note footer-disclaimer">
+          Disclaimer: Hat Lab is a fictional portfolio project for demonstration
+          purposes only. Not affiliated with or endorsed by any company.
+          No products are sold.
+        </p>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

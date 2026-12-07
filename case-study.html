@@ -1,0 +1,771 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111019">
+  <meta name="description" content="Portfolio case studies covering web design, development, and project outcomes.">
+  <title>Project Case Study | NG</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #111019;
+      --surface: #1b1828;
+      --border: #413650;
+      --accent: #c7a8ff;
+      --white: #f6f2ff;
+      --muted: #b4abc6;
+      --display: "Space Grotesk", sans-serif;
+      --body: "DM Sans", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--body);
+      line-height: 1.7;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+    [hidden] { display: none !important; }
+
+    .container {
+      width: min(1050px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .skip {
+      position: absolute;
+      top: -100px;
+      left: 12px;
+      z-index: 9;
+      padding: 12px;
+      background: white;
+      color: #111;
+    }
+
+    .skip:focus { top: 10px; }
+    header { border-bottom: 1px solid var(--border); }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      min-height: 80px;
+    }
+
+    .brand {
+      font-family: var(--display);
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    .brand span, .back:hover { color: var(--accent); }
+    .back { color: var(--muted); font-size: .86rem; }
+
+    .hero {
+      padding: 95px 0 70px;
+      background: radial-gradient(
+        ellipse at 90% 20%, #4e347833, transparent 53%
+      );
+    }
+
+    .eyebrow, .section-number {
+      color: var(--accent);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--display);
+      line-height: 1.16;
+      letter-spacing: -.045em;
+    }
+
+    h1 {
+      margin: 14px 0 23px;
+      font-size: clamp(3.3rem, 8vw, 6.6rem);
+    }
+
+    h2 {
+      margin: 0 0 19px;
+      font-size: clamp(1.65rem, 3vw, 2.5rem);
+    }
+
+    h3 { margin: 0 0 10px; font-size: 1.15rem; }
+
+    .lead {
+      max-width: 730px;
+      color: #d1c8e0;
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+    }
+
+    .meta, .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .meta { margin-top: 28px; }
+    .actions { margin-top: 33px; }
+
+    .pill {
+      padding: 7px 11px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      color: #e0d5f4;
+      font-size: .78rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: 5px;
+      font-size: .88rem;
+      font-weight: 700;
+    }
+
+    .primary { background: var(--accent); color: var(--bg); }
+    .secondary { border: 1px solid var(--accent); }
+    .primary:hover { background: #e1d1ff; }
+    .secondary:hover { background: #2c2340; }
+
+    .visual {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 225px;
+      overflow: hidden;
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: linear-gradient(120deg, #143c3d, #162339);
+    }
+
+    .visual::after {
+      content: "";
+      position: absolute;
+      right: -95px;
+      bottom: -240px;
+      width: 330px;
+      height: 330px;
+      border: 1px solid #ffffff45;
+      border-radius: 50%;
+      box-shadow: 0 0 0 55px #ffffff0a, 0 0 0 115px #ffffff07;
+    }
+
+    .visual.event { background: linear-gradient(120deg, #285642, #182a22); }
+    .visual.task { background: linear-gradient(120deg, #244558, #19203c); }
+    .visual.hat { background: linear-gradient(120deg, #5c363d, #211822); }
+    .visual.solace { background: linear-gradient(120deg, #46523d, #292a26); }
+
+    .visual-title {
+      position: relative;
+      z-index: 1;
+      font-family: var(--display);
+      font-size: clamp(2.7rem, 8vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -.075em;
+      overflow-wrap: anywhere;
+    }
+
+    .visual small {
+      position: relative;
+      z-index: 1;
+      font-weight: 700;
+      letter-spacing: .16em;
+    }
+
+    .sections { padding: 62px 0 110px; }
+
+    .section {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 36px;
+      padding: 35px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section:last-child { border-bottom: 0; }
+    .section p, .section ul { color: #d0c7df; }
+    .section p { margin: 0 0 14px; }
+    ul { padding-left: 21px; }
+    li { margin-bottom: 8px; }
+
+    .facts, .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .fact, .evidence-card {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface);
+    }
+
+    .fact span, .evidence-card h3 {
+      display: block;
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    .fact span { text-transform: uppercase; }
+
+    .fact strong {
+      display: block;
+      font-size: .93rem;
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+
+    .evidence-card p { margin-bottom: 0; font-size: .92rem; }
+    .synopsis-heading { margin-top: 34px; }
+
+    footer {
+      padding: 25px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    @media (max-width: 690px) {
+      .hero { padding: 65px 0 45px; }
+      .nav { min-height: 70px; }
+      .visual { min-height: 200px; }
+      .visual-title { font-size: 3.4rem; }
+      .section { grid-template-columns: 1fr; gap: 10px; }
+      .facts, .evidence-grid { grid-template-columns: 1fr; }
+      .actions .btn { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to case study</a>
+
+  <header>
+    <nav class="nav container" aria-label="Case study navigation">
+      <a href="index.html#home" class="brand" aria-label="NG homepage">
+        NG<span>.</span>
+      </a>
+      <a href="index.html#work" class="back">← Back to Projects</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow" id="eyebrow">PROJECT CASE STUDY</p>
+        <h1 id="name">Project Case Study</h1>
+        <p class="lead" id="intro">
+          Explore the design and development process behind this project.
+        </p>
+
+        <div class="meta" id="tags"></div>
+
+        <div class="actions">
+          <a class="btn primary" id="launch" hidden>
+            Launch Project ↗
+          </a>
+          <a class="btn secondary" href="index.html#work">
+            All Projects ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="visual" id="visual" role="img"
+        aria-label="Stylized project title graphic">
+        <small id="visual-category">PROJECT</small>
+        <span class="visual-title" id="visual-title">PROJECT</span>
+        <small>WEB DESIGN &amp; FRONT-END DEVELOPMENT</small>
+      </div>
+    </div>
+
+    <div class="container sections">
+      <section class="section">
+        <span class="section-number">01 / OVERVIEW</span>
+        <div>
+          <h2>The Project</h2>
+          <p id="overview"></p>
+        </div>
+      </section>
+
+      <section class="section">
+        <span class="section-number">02 / PURPOSE</span>
+        <div>
+          <h2>Problem &amp; Goal</h2>
+          <p id="problem"></p>
+        </div>
+      </section>
+
+      <section class="section">
+        <span class="section-number">03 / ROLE</span>
+        <div>
+          <h2>My Contribution</h2>
+          <p id="role"></p>
+        </div>
+      </section>
+
+      <section class="section">
+        <span class="section-number">04 / DEVELOPMENT</span>
+        <div>
+          <h2>Design &amp; Development</h2>
+          <p id="process"></p>
+          <h3>Key Features</h3>
+          <ul id="features"></ul>
+        </div>
+      </section>
+
+      <section class="section" id="design-evidence" hidden>
+        <span class="section-number">05 / DESIGN EVIDENCE</span>
+        <div>
+          <h2>From Concept to Design</h2>
+          <p id="design-intro"></p>
+          <div class="evidence-grid" id="design-items"></div>
+        </div>
+      </section>
+
+      <section class="section" id="technical-evidence" hidden>
+        <span class="section-number">06 / TECHNICAL EVIDENCE</span>
+        <div>
+          <h2>How the Website Works</h2>
+          <p id="technical-intro"></p>
+          <div class="evidence-grid" id="technical-items"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <span class="section-number" id="testing-number">
+          05 / EVALUATION
+        </span>
+        <div>
+          <h2>Testing &amp; Reflection</h2>
+          <p id="testing"></p>
+        </div>
+      </section>
+
+      <section class="section">
+        <span class="section-number" id="info-number">
+          06 / PROJECT INFORMATION
+        </span>
+        <div>
+          <h2>Project Information</h2>
+          <div class="facts" id="facts"></div>
+          <h3 class="synopsis-heading">Project Synopsis</h3>
+          <p id="synopsis"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      Designed and developed by NG. ·
+      <a href="index.html#work">Return to portfolio</a>
+    </div>
+  </footer>
+
+  <script>
+    "use strict";
+
+    const studies = {
+      supplysight: {
+        number: "001",
+        name: "SupplySight",
+        type: "Enterprise Web Application",
+        year: "2026",
+        media: "Interactive website / HTML, CSS, JavaScript",
+        course: "Independent portfolio project",
+        collaboration: "Individual project",
+        visual: "SUPPLY SIGHT",
+        theme: "supply",
+        href: "supplysight/index.html",
+        tags: ["HTML", "CSS", "JavaScript", "Enterprise UI"],
+
+        intro: "An enterprise inventory interface concept that helps users review records, investigate discrepancies, and manage corrective actions.",
+
+        overview: "SupplySight is a fictional enterprise web application created to explore how clearer interfaces can support complex inventory and exception-management tasks. It combines dashboard views with interactive workflows and supporting design documentation.",
+
+        problem: "Inventory information can become difficult to interpret when records, issue status, and follow-up actions are separated. This concept explores how a focused interface can help a user see what requires attention and take the next step.",
+
+        role: "I independently planned the concept, created the interface, implemented the interactive prototype, and documented design decisions and testing observations.",
+
+        process: "I structured the dashboard around status visibility, issue investigation, and user action. The front end uses semantic HTML, custom CSS, and JavaScript to present records and support interaction. I also revised the investigation workflow to preserve notes and status information after refreshing the page.",
+
+        features: [
+          "Inventory and issue overview",
+          "Discrepancy investigation and resolution workflow",
+          "Status and priority information",
+          "Persistent notes and status changes",
+          "Interactive actions and feedback"
+        ],
+
+        testing: "I reviewed keyboard interaction, responsive layouts, zoom behavior, readable status indicators, and action feedback. During development, I identified that investigation information disappeared after refreshing the page and revised the prototype to preserve it using browser storage. This demonstrated the importance of evaluating both user workflows and data persistence.",
+
+        synopsis: "SupplySight is an independent enterprise web application concept created to demonstrate how thoughtful interface design can simplify inventory operations. The project presents a fictional dashboard where users can review records, identify discrepancies, investigate issues, and manage corrective actions. I designed and developed the interactive front end with HTML, CSS, and JavaScript, applying visual hierarchy to make status and priority information easier to understand. The project also provided an opportunity to evaluate keyboard navigation, responsive layouts, interface feedback, and usability. Its main purpose is to show how design and development can work together to turn complicated operational information into a clearer, more functional digital experience."
+      },
+
+      "event-clarity": {
+        number: "002",
+        name: "Event Clarity",
+        type: "Consumer Web Experience",
+        year: "2026",
+        media: "Interactive website / HTML, CSS, JavaScript",
+        course: "Independent portfolio project",
+        collaboration: "Individual project",
+        visual: "EVENT CLARITY",
+        theme: "event",
+        href: "event-clarity/index.html",
+        tags: ["HTML", "CSS", "JavaScript", "UI/UX Design"],
+
+        intro: "A consumer event-discovery concept focused on transparent pricing, accessible information, and a clear path from exploration to confirmation.",
+
+        overview: "Event Clarity is an original consumer experience concept with event discovery, comparison, and a simulated checkout sequence. It demonstrates branding, user-journey planning, layout design, and dynamic front-end interactions.",
+
+        problem: "Event shoppers may struggle to compare options when pricing information is fragmented or important accessibility details are difficult to find. This project explores an easier, more transparent discovery journey.",
+
+        role: "I independently developed the concept, original branding, user journey, interface designs, and interactive prototype.",
+
+        process: "I organized the experience around Discover, Compare, and Confirm. JavaScript powers event filtering and dynamic price calculations, while responsive styling helps keep information readable across screen sizes. I also used visual hierarchy to emphasize important pricing and event details.",
+
+        features: [
+          "Event discovery and filtering",
+          "Dynamic ticket quantity and price calculations",
+          "Accessibility information",
+          "Original visual branding",
+          "E-commerce-style checkout demonstration"
+        ],
+
+        testing: "I reviewed interactive controls, responsive layouts, and how clearly pricing and selection feedback were communicated. The project reinforced the importance of visible system feedback and understandable information during a multi-step consumer experience. The checkout is a demonstration rather than a live payment system.",
+
+        synopsis: "Event Clarity is a consumer web experience concept designed to make event discovery and ticket comparison easier to understand. The project follows a Discover, Compare, and Confirm journey, with original visual branding and layouts intended to support informed decisions. Its interactive prototype lets visitors explore events, filter options, view dynamic pricing information, and move through an e-commerce-style checkout demonstration. I created the interface using HTML, CSS, and JavaScript, with attention to responsive behavior, visual hierarchy, and accessible information. The work demonstrates how a designer and front-end developer can use interaction and clear communication to reduce confusion during a common online activity."
+      },
+
+      taskflow: {
+        number: "003",
+        name: "TaskFlow",
+        type: "React and TypeScript Application",
+        year: "2026",
+        media: "Interactive web application / React, TypeScript, CSS, Vite",
+        course: "Independent portfolio project",
+        collaboration: "Individual project",
+        visual: "TASK FLOW",
+        theme: "task",
+        href: "taskflow-demo/index.html",
+        tags: ["React", "TypeScript", "CSS", "Vite"],
+
+        intro: "A responsive task manager built to practice React components, TypeScript typing, state management, and interactive front-end behavior.",
+
+        overview: "TaskFlow is a small React and TypeScript application that lets users create, complete, uncomplete, and delete tasks. It also shows how many tasks have been completed.",
+
+        problem: "A task manager needs to respond immediately when someone updates a task. The goal was to build a simple interface and understand how React state produces visible changes without manually rebuilding the page.",
+
+        role: "I built the application as an individual learning project, implemented its task interactions, styled the responsive interface, and prepared the production build for GitHub Pages.",
+
+        process: "I used a React functional component, the useState hook, typed task objects, event handlers, and array methods. Vite supported local development and production builds. I also corrected project path and asset-loading issues during deployment.",
+
+        features: [
+          "Add new tasks",
+          "Mark tasks complete or incomplete",
+          "Delete tasks",
+          "Automatically updated completion counter",
+          "Responsive layout"
+        ],
+
+        testing: "I checked task creation, completion, deletion, and the interface at a mobile viewport. I also addressed a blank-screen issue related to the deployed application path. Tasks are stored in component memory and reset on refresh; persistent storage and a backend are outside the scope of this foundational version.",
+
+        synopsis: "TaskFlow is a responsive task management application built to practice foundational React and TypeScript development. Users can add tasks, change their completion status, remove entries, and view a completion counter that updates as they interact with the interface. The application uses a React functional component and the useState hook to manage task data, while TypeScript defines the structure of each task object. I used event handling, array operations, and CSS to create a simple interactive experience that works on different screen sizes. TaskFlow demonstrates component-based thinking and responsive interface development. It currently stores tasks in memory, so refreshing the page resets the list."
+      },
+
+      "hat-lab": {
+        number: "004",
+        name: "Hat Lab",
+        type: "Interactive E-Commerce Concept",
+        year: "2026",
+        media: "Responsive website / HTML, CSS, JavaScript, SVG",
+        course: "Independent portfolio project",
+        collaboration: "Individual project",
+        visual: "HAT LAB",
+        theme: "hat",
+        href: "hat-lab/index.html",
+        tags: ["HTML", "CSS", "JavaScript", "SVG", "Product Design"],
+
+        intro: "An original streetwear e-commerce concept featuring a live hat customization studio with embroidery effects, font selection, resizing, and draggable text.",
+
+        overview: "Hat Lab is a fictional streetwear brand and interactive shopping concept built around the idea of personalized headwear. The website combines a bold visual identity, product collections, a responsive storefront, and a custom design studio. Visitors can explore different hat styles and create their own front-panel text designs without making a purchase.",
+
+        problem: "Online product customization can be difficult when customers cannot clearly visualize how their choices affect a product. The goal was to create a responsive, intuitive experience where customers can explore headwear, select a style and color, personalize the front lettering, and see their changes immediately. The design also needed to distinguish the fictional brand from real commercial hat manufacturers.",
+
+        role: "I independently developed the brand concept, planned the storefront layout, selected the visual direction, implemented the interactive customization tools, and revised the interface through functional evaluation and debugging. My work included responsive styling, JavaScript interactions, SVG embroidery simulation, product filtering, and browser-based design storage.",
+
+        process: "I began with a streetwear-inspired visual direction using black, orange, strong typography, and product photography. I organized the website into a hero section, product categories, a browsable collection, and a customization studio. JavaScript connects the style and color controls to individual hat mockup images. I then added three font choices, SVG-based embroidery effects, a text-size slider, and pointer dragging with keyboard positioning. Browser storage preserves design selections. Development involved replacing an earlier approach that changed the preview background instead of the hat color, correcting nested mockup image paths, and refining the placement of text so it appeared closer to embroidered lettering.",
+
+        features: [
+          "Responsive streetwear storefront and product gallery",
+          "Filtering for fitted, baseball, trucker, and dad hats",
+          "Live previews with four hat colors",
+          "Three customizable font styles",
+          "SVG-based embroidered text simulation",
+          "Adjustable embroidery text size",
+          "Drag-and-drop positioning with keyboard controls",
+          "Saved designs using localStorage",
+          "Reset functionality and user feedback"
+        ],
+
+        testing: "I evaluated the customization workflow while implementing its controls and identified several issues. An early color selection changed the background rather than the hat, so I introduced separate mockup images for each style and color. A nested assets folder initially caused broken previews, which I corrected. The text also appeared disconnected from the hat surface, leading to changes in its sizing, position, perspective, and SVG styling. I later added draggable positioning and keyboard adjustments. These iterations improved the working demonstration. The embroidery is a visual simulation, not an exact production rendering, and the project does not process payments or manufacture hats. Formal user research and usability testing have not been documented for this concept.",
+
+        synopsis: "Hat Lab is an independent streetwear e-commerce concept designed to explore interactive product customization and front-end development. The website features an original visual identity, a responsive product gallery, category filtering, and a custom hat design studio. Customers can select from four hat styles, change colors, choose between three fonts, add personalized text, adjust embroidery size, and reposition lettering on the hat preview. I developed the experience using HTML, CSS, JavaScript, and SVG graphics, with browser storage to preserve customized designs. During development, I addressed issues involving inaccurate color changes, text placement, image paths, and the appearance of embroidered lettering. The project demonstrates visual design, responsive interfaces, interactive controls, debugging, and iterative development. Hat Lab is a fictional portfolio concept, and no products are sold."
+      },
+
+      solace: {
+        number: "005",
+        name: "Solace Sanctum Studio",
+        type: "WordPress Wellness Website",
+        year: "2026",
+        media: "Responsive WordPress website / PHP, HTML, CSS, JavaScript",
+        course: "Web design capstone portfolio project",
+        collaboration: "Individual project",
+        visual: "SOLACE SANCTUM",
+        theme: "solace",
+        href: "https://visitsolace.wpcomstaging.com/",
+        tags: ["WordPress", "Figma", "PHP", "CSS", "JavaScript", "UI/UX"],
+
+        intro: "A wellness studio website that helps visitors discover restorative experiences through personalized recommendations and an intuitive booking inquiry.",
+
+        overview: "Solace Sanctum Studio is a fictional wellness business website designed and built in WordPress. Five responsive pages present restorative bodywork, mindful movement, and thermal experiences. Visitors can browse services, use an interactive experience finder, and complete a demonstration booking inquiry.",
+
+        problem: "People exploring wellness services may not know which experience best fits their needs. I wanted to create a welcoming website that simplifies service discovery, explains available experiences, and helps visitors move confidently toward a booking inquiry.",
+
+        role: "I designed and built Solace Sanctum Studio from concept to implementation. My work included developing the brand identity, planning the site structure, creating desktop and mobile designs in Figma, building the WordPress website, and implementing interactive features for service discovery and booking inquiries.",
+
+        process: "I established a design system using ivory, sage, olive, sand, and charcoal, paired with Cormorant Garamond and Inter typography. I translated my Figma designs into five responsive WordPress pages and incorporated custom styling, PHP templates, and JavaScript. The website includes a three-question experience finder, service information, responsive navigation, and a booking inquiry form with validation and confirmation feedback.",
+
+        features: [
+          "Five responsive pages with consistent branding",
+          "Nine services across Relax, Move, and Restore",
+          "Interactive three-question experience finder",
+          "Personalized service recommendations",
+          "Booking inquiry with input validation and confirmation",
+          "Responsive navigation and page layouts",
+          "WordPress content management and theme customization"
+        ],
+
+        designIntro: "The design process moved from a visual identity and page structure to detailed Figma layouts and a functioning WordPress website. The following work documents that progression.",
+
+        designEvidence: [
+          {
+            title: "Brand Identity",
+            description: "Established the color palette, typography, tagline, and visual direction for a premium wellness studio."
+          },
+          {
+            title: "Wireframes & Page Structure",
+            description: "Organized the five pages around service discovery, business information, recommendations, and booking inquiries."
+          },
+          {
+            title: "Desktop & Mobile Designs",
+            description: "Created responsive Figma designs for the Home, Experiences, Our Studio, Find Your Experience, and Book / Contact pages."
+          },
+          {
+            title: "WordPress Implementation",
+            description: "Translated the design into a working website with consistent navigation, styling, page content, and interactive features."
+          }
+        ],
+
+        technicalIntro: "The website combines WordPress content management with front-end functionality that guides visitors through exploring services and making an inquiry.",
+
+        technicalEvidence: [
+          {
+            title: "WordPress & PHP",
+            description: "Used a custom WordPress theme to organize page templates, site styling, navigation, and website content."
+          },
+          {
+            title: "Responsive Design",
+            description: "Applied flexible layouts and mobile-friendly navigation to support different screen sizes."
+          },
+          {
+            title: "Experience Finder",
+            description: "Built a three-question questionnaire that recommends Relax, Move, or Restore based on visitor preferences."
+          },
+          {
+            title: "Booking Inquiry",
+            description: "Created a demonstration form with required-field checks, feedback, and a confirmation screen. No real reservations are made."
+          }
+        ],
+
+        testing: "The website is functioning in WordPress Studio. Final quality assurance will cover mobile and tablet layouts, keyboard navigation, screen reader support, 200% zoom, color contrast, questionnaire recommendations, form validation, and performance. Results and any corrections will be documented after testing.",
+
+        synopsis: "Solace Sanctum Studio is a fictional wellness website I designed and built to help visitors explore relaxation, movement, and restorative experiences. I created the brand, planned the website in Figma, and built five connected pages in WordPress. Visitors can browse nine services, answer three simple questions to find an experience that fits their preferences, and complete a booking inquiry demonstration. The website adjusts to different screen sizes and provides clear navigation and feedback as people move through it. This project shows how I bring an idea from early designs to a working website, while preparing it for accessibility and usability testing."
+      }
+    };
+
+    const $ = id => document.getElementById(id);
+    const key = new URLSearchParams(location.search).get("project");
+    const study = Object.hasOwn(studies, key) ? studies[key] : null;
+
+    function setText(id, value) {
+      $(id).textContent = value;
+    }
+
+    function renderList(id, values, element, className = "") {
+      $(id).replaceChildren(
+        ...values.map(value => {
+          const node = document.createElement(element);
+          node.textContent = value;
+          if (className) node.className = className;
+          return node;
+        })
+      );
+    }
+
+    function renderEvidence(id, items) {
+      $(id).replaceChildren(
+        ...items.map(item => {
+          const card = document.createElement("article");
+          const heading = document.createElement("h3");
+          const description = document.createElement("p");
+
+          card.className = "evidence-card";
+          heading.textContent = item.title;
+          description.textContent = item.description;
+          card.append(heading, description);
+
+          return card;
+        })
+      );
+    }
+
+    function renderFacts(data) {
+      const facts = [
+        ["Project", data.name],
+        ["Year", data.year],
+        ["Course / Origin", data.course],
+        ["Collaboration", data.collaboration],
+        ["My Contribution", data.role],
+        ["Media Used", data.media]
+      ];
+
+      $("facts").replaceChildren(
+        ...facts.map(([label, value]) => {
+          const card = document.createElement("div");
+          const heading = document.createElement("span");
+          const description = document.createElement("strong");
+
+          card.className = "fact";
+          heading.textContent = label;
+          description.textContent = value;
+          card.append(heading, description);
+          return card;
+        })
+      );
+    }
+
+    function renderStudy(data) {
+      document.title = `${data.name} | Case Study | NG`;
+
+      setText(
+        "eyebrow",
+        `PROJECT ${data.number} / ${data.type.toUpperCase()} / ${data.year}`
+      );
+
+      for (const id of [
+        "name", "intro", "overview", "problem", "role",
+        "process", "testing", "synopsis"
+      ]) {
+        setText(id, data[id]);
+      }
+
+      setText("visual-category", data.type.toUpperCase());
+      setText("visual-title", data.visual);
+
+      $("visual").classList.add(data.theme);
+      $("visual").setAttribute(
+        "aria-label", `${data.name} project artwork`
+      );
+
+      const launch = $("launch");
+      launch.hidden = !data.href;
+
+      if (data.href) {
+        launch.href = data.href;
+
+        if (/^https?:\/\//.test(data.href)) {
+          launch.target = "_blank";
+          launch.rel = "noopener noreferrer";
+        } else {
+          launch.removeAttribute("target");
+          launch.removeAttribute("rel");
+        }
+      } else {
+        launch.removeAttribute("href");
+      }
+
+      renderList("tags", data.tags, "span", "pill");
+      renderList("features", data.features, "li");
+      renderFacts(data);
+
+      if (data.designEvidence && data.technicalEvidence) {
+        $("design-evidence").hidden = false;
+        $("technical-evidence").hidden = false;
+
+        setText("design-intro", data.designIntro);
+        setText("technical-intro", data.technicalIntro);
+
+        renderEvidence("design-items", data.designEvidence);
+        renderEvidence("technical-items", data.technicalEvidence);
+
+        setText("testing-number", "07 / EVALUATION");
+        setText("info-number", "08 / PROJECT INFORMATION");
+      }
+    }
+
+    function renderNotFound() {
+      document.title = "Project Not Found | NG";
+      setText("name", "Project not found");
+      setText(
+        "intro",
+        "This case study is not available. Return to the project explorer to choose a completed project."
+      );
+
+      document.querySelector(".sections").hidden = true;
+      $("visual").hidden = true;
+      $("launch").hidden = true;
+    }
+
+    if (study) {
+      renderStudy(study);
+    } else {
+      renderNotFound();
+    }
+  </script>
+</body>
+</html>

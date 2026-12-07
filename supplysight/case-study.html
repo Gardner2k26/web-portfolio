@@ -1,0 +1,1143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101719">
+  <meta name="description" content="SupplySight, an independent digital product design case study by Naja Gardner.">
+
+  <title>SupplySight Case Study | Naja Gardner</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #101719;
+      --panel: #172427;
+      --panel-2: #203236;
+      --teal: #55dfcc;
+      --white: #f6f8f8;
+      --muted: #b1c4c7;
+      --line: #34494d;
+      --heading: "Space Grotesk", sans-serif;
+      --body: "DM Sans", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--body);
+      line-height: 1.7;
+    }
+
+    a { color: inherit; }
+
+    a:focus-visible {
+      outline: 3px solid var(--teal);
+      outline-offset: 5px;
+    }
+
+    .container {
+      width: min(90%, 1120px);
+      margin: auto;
+    }
+
+    .skip {
+      position: fixed;
+      top: -100px;
+      left: 15px;
+      z-index: 100;
+      padding: 12px;
+      background: var(--teal);
+      color: #102321;
+    }
+
+    .skip:focus { top: 10px; }
+
+    h1, h2, h3 {
+      font-family: var(--heading);
+      line-height: 1.15;
+      letter-spacing: -.04em;
+    }
+
+    h1 {
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      margin: 16px 0;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4.5vw, 3.6rem);
+      margin: 15px 0 25px;
+    }
+
+    h3 { font-size: 1.25rem; }
+
+    p { color: var(--muted); }
+    strong { color: var(--white); }
+    .accent { color: var(--teal); }
+
+    .eyebrow {
+      color: var(--teal);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .section {
+      padding: 95px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-intro {
+      max-width: 760px;
+      font-size: 1.05rem;
+    }
+
+    /* NAVIGATION */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(16, 23, 25, .97);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font: 700 1.7rem var(--heading);
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--teal); }
+
+    .back {
+      color: var(--teal);
+      font-size: .85rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .back:hover { text-decoration: underline; }
+
+    /* HERO */
+
+    .hero { padding: 110px 0 90px; }
+
+    .hero-description {
+      max-width: 780px;
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 30px 0;
+    }
+
+    .tags span {
+      padding: 7px 14px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      font-size: .77rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 50px;
+      padding: 12px 22px;
+      background: var(--teal);
+      color: #0d2523;
+      font-weight: 700;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .btn:hover {
+      background: #8df6e8;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--white);
+    }
+
+    .btn-outline:hover { background: var(--panel-2); }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 55px;
+    }
+
+    .meta-card {
+      padding: 20px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 9px;
+    }
+
+    .meta-card small {
+      display: block;
+      color: var(--teal);
+      font-size: .7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 12px;
+    }
+
+    .meta-card strong { font-size: .91rem; }
+
+    /* SCREENSHOTS */
+
+    .screenshot-block {
+      margin: 45px 0 70px;
+    }
+
+    .screenshot-frame {
+      padding: 14px;
+      background: #20373b;
+      border: 1px solid #456065;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .screenshot-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+    }
+
+    .image-caption {
+      margin-top: 15px;
+      font-size: .85rem;
+      color: var(--muted);
+    }
+
+    .screenshot-heading {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      align-items: baseline;
+      margin-bottom: 17px;
+    }
+
+    .screenshot-number {
+      color: var(--teal);
+      font-weight: 700;
+      font-size: .85rem;
+    }
+
+    .screenshot-heading h3 { margin: 0; }
+
+    .screenshot-description {
+      max-width: 750px;
+      margin-bottom: 20px;
+    }
+
+    /* CONTENT LAYOUT */
+
+    .two-column {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 35px;
+    }
+
+    .card {
+      padding: 27px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .card small {
+      color: var(--teal);
+      font-weight: 700;
+      font-size: .75rem;
+    }
+
+    .card h3 { margin: 23px 0 12px; }
+    .card p { margin-bottom: 0; }
+
+    .callout {
+      background: var(--panel);
+      border-left: 3px solid var(--teal);
+      padding: 20px 24px;
+      margin-top: 30px;
+      border-radius: 5px;
+    }
+
+    .callout p { margin: 5px 0 0; }
+
+    /* USER FLOW */
+
+    .flow {
+      max-width: 780px;
+      margin: 35px auto 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .flow li {
+      position: relative;
+      padding: 20px 25px;
+      margin-bottom: 42px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--panel);
+    }
+
+    .flow li:not(:last-child)::after {
+      content: "↓";
+      position: absolute;
+      left: 50%;
+      bottom: -37px;
+      transform: translateX(-50%);
+      color: var(--teal);
+      font-size: 1.5rem;
+    }
+
+    .flow strong { display: block; }
+    .flow p { margin: 5px 0 0; }
+
+    /* DESIGN DECISIONS */
+
+    .decision {
+      display: grid;
+      grid-template-columns: 70px 1fr;
+      gap: 20px;
+      border-bottom: 1px solid var(--line);
+      padding: 25px 0;
+    }
+
+    .decision-num {
+      color: var(--teal);
+      font: 700 1.4rem var(--heading);
+    }
+
+    .decision h3 { margin-top: 0; }
+    .decision p { max-width: 790px; }
+
+    /* ITERATION */
+
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 35px;
+    }
+
+    .version {
+      padding: 28px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .version.after { border-color: #39877c; }
+
+    .version-label {
+      display: block;
+      color: var(--teal);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      margin-bottom: 18px;
+    }
+
+    .version ul {
+      padding-left: 22px;
+      color: var(--muted);
+    }
+
+    .version li { margin-bottom: 10px; }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 35px;
+    }
+
+    .result {
+      padding: 24px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .result-symbol {
+      color: var(--teal);
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .result h3 { font-size: 1.05rem; }
+
+    /* FOOTER */
+
+    footer { padding: 40px 0; }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    footer p { margin: 0; }
+
+    @media (max-width: 850px) {
+      .meta { grid-template-columns: repeat(2, 1fr); }
+      .cards, .result-grid { grid-template-columns: 1fr; }
+      .two-column { grid-template-columns: 1fr; gap: 18px; }
+    }
+
+    @media (max-width: 650px) {
+      .section { padding: 65px 0; }
+      .hero { padding: 75px 0 60px; }
+      .comparison { grid-template-columns: 1fr; }
+      .decision { grid-template-columns: 1fr; gap: 5px; }
+      .screenshot-frame { padding: 6px; }
+      .screenshot-block { margin-bottom: 50px; }
+      .nav { min-height: 70px; }
+      .meta-card { padding: 15px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <a href="#main" class="skip">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Case study navigation">
+      <a href="../index.html" class="logo">NG<span>.</span></a>
+      <a href="../index.html#work" class="back">
+        ← Back to Portfolio
+      </a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero container">
+      <p class="eyebrow">01 / Digital Product Design Case Study</p>
+
+      <h1>Supply<span class="accent">Sight.</span></h1>
+
+      <p class="hero-description">
+        Making complex inventory workflows easier
+        to understand, investigate, and manage
+        through purposeful digital product design.
+      </p>
+
+      <div class="tags">
+        <span>Digital Product Design</span>
+        <span>UI/UX</span>
+        <span>Interaction Design</span>
+        <span>Front-End Development</span>
+      </div>
+
+      <div class="actions">
+        <a href="index.html" class="btn">
+          Launch Interactive Prototype ↗
+        </a>
+        <a href="#challenge" class="btn btn-outline">
+          Explore Design Process ↓
+        </a>
+      </div>
+
+      <div class="meta">
+        <div class="meta-card">
+          <small>Project</small>
+          <strong>SupplySight</strong>
+        </div>
+        <div class="meta-card">
+          <small>Type</small>
+          <strong>Independent Product Concept</strong>
+        </div>
+        <div class="meta-card">
+          <small>My Role</small>
+          <strong>Product Design & Development</strong>
+        </div>
+        <div class="meta-card">
+          <small>Technology</small>
+          <strong>HTML, CSS, JavaScript</strong>
+        </div>
+      </div>
+
+      <!-- ACTUAL DASHBOARD SCREENSHOT -->
+      <figure class="screenshot-block">
+        <div class="screenshot-frame">
+          <img
+            src="screenshots/dashboard-v2.png"
+            alt="SupplySight Operations Overview showing six tracked records, five unresolved exceptions, two high-priority issues, and the Priority Exceptions table."
+            width="1760"
+            height="860">
+        </div>
+        <figcaption class="image-caption">
+          SupplySight Version 2. Actual Operations Overview
+          interface using fictional sample inventory records.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- CHALLENGE -->
+    <section class="section" id="challenge">
+      <div class="container two-column">
+        <div>
+          <p class="eyebrow">02 / The Challenge</p>
+          <h2>Complex work.<span class="accent"> Clearer decisions.</span></h2>
+        </div>
+
+        <div>
+          <h3>The problem</h3>
+          <p>
+            Inventory personnel often need to compare
+            records, investigate discrepancies, identify
+            priorities, and document corrective actions.
+          </p>
+
+          <p>
+            These tasks can become difficult when
+            operational information is fragmented
+            or workflows require additional steps.
+          </p>
+
+          <h3>The design opportunity</h3>
+          <p>
+            SupplySight explores a centralized
+            digital experience for identifying,
+            investigating, and resolving inventory
+            exceptions through one connected workflow.
+          </p>
+
+          <div class="callout">
+            <strong>Project disclosure</strong>
+            <p>
+              SupplySight is an independent concept
+              informed by professional logistics
+              experience. The problem statement is a
+              design hypothesis, not the result
+              of formal user research.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- USER CONTEXT -->
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow">03 / User Context</p>
+        <h2>Designed around <span class="accent">operational needs.</span></h2>
+
+        <p class="section-intro">
+          The proposed application considers three
+          groups who may regularly work with
+          inventory information.
+        </p>
+
+        <div class="cards">
+          <article class="card">
+            <small>USER GROUP 01</small>
+            <h3>Inventory Specialists</h3>
+            <p>
+              Review expected and actual quantities,
+              identify discrepancies, and document
+              investigation findings.
+            </p>
+          </article>
+
+          <article class="card">
+            <small>USER GROUP 02</small>
+            <h3>Logistics Coordinators</h3>
+            <p>
+              Monitor operational issues, prioritize
+              requests, and coordinate corrective actions.
+            </p>
+          </article>
+
+          <article class="card">
+            <small>USER GROUP 03</small>
+            <h3>Supply Chain Analysts</h3>
+            <p>
+              Evaluate inventory information and monitor
+              the progression of unresolved exceptions.
+            </p>
+          </article>
+        </div>
+
+        <p class="image-caption">
+          Proposed user groups based on the product concept.
+          No external user interviews were conducted.
+        </p>
+      </div>
+    </section>
+
+    <!-- PRODUCT OBJECTIVES -->
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow">04 / Product Objectives</p>
+        <h2>Clarity. Visibility. <span class="accent">Action.</span></h2>
+
+        <div class="cards">
+          <article class="card">
+            <small>01 / VISIBILITY</small>
+            <h3>Surface priorities</h3>
+            <p>
+              Present unresolved and high-priority
+              discrepancies in a centralized overview.
+            </p>
+          </article>
+
+          <article class="card">
+            <small>02 / INVESTIGATION</small>
+            <h3>Organize information</h3>
+            <p>
+              Help users find relevant inventory records,
+              review details, and identify discrepancies.
+            </p>
+          </article>
+
+          <article class="card">
+            <small>03 / RESOLUTION</small>
+            <h3>Support corrective action</h3>
+            <p>
+              Provide a structured workspace for documenting
+              investigation notes and updating issue statuses.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTUAL INTERFACE SCREENS -->
+    <section class="section" id="screens">
+      <div class="container">
+        <p class="eyebrow">05 / Interface Design</p>
+        <h2>Three screens. <span class="accent">One connected experience.</span></h2>
+
+        <p class="section-intro">
+          SupplySight separates the experience into
+          focused views for monitoring, investigating,
+          and resolving inventory exceptions.
+        </p>
+
+        <!-- SCREEN ONE -->
+        <figure class="screenshot-block">
+          <div class="screenshot-heading">
+            <span class="screenshot-number">01 / OVERVIEW</span>
+            <h3>Operations Dashboard</h3>
+          </div>
+
+          <p class="screenshot-description">
+            The overview presents key exception counts
+            and priority records so users can quickly
+            identify issues that require attention.
+          </p>
+
+          <div class="screenshot-frame">
+            <img
+              src="screenshots/dashboard-v2.png"
+              alt="SupplySight dashboard with inventory summary metrics and a table of priority inventory exceptions."
+              loading="lazy"
+              width="1760"
+              height="860">
+          </div>
+
+          <figcaption class="image-caption">
+            Actual SupplySight Operations Overview,
+            Version 2.
+          </figcaption>
+        </figure>
+
+        <!-- SCREEN TWO -->
+        <figure class="screenshot-block">
+          <div class="screenshot-heading">
+            <span class="screenshot-number">02 / INVESTIGATION</span>
+            <h3>Exception Management</h3>
+          </div>
+
+          <p class="screenshot-description">
+            Users can search inventory records,
+            filter by priority and status, and
+            open a specific discrepancy for review.
+          </p>
+
+          <div class="screenshot-frame">
+            <img
+              src="screenshots/exceptions-v2.png"
+              alt="SupplySight Exception Management screen displaying search, priority and status filters, and six fictional inventory records."
+              loading="lazy"
+              width="1760"
+              height="860">
+          </div>
+
+          <figcaption class="image-caption">
+            Actual SupplySight Exception Management
+            interface, Version 2.
+          </figcaption>
+        </figure>
+
+        <!-- SCREEN THREE -->
+        <figure class="screenshot-block">
+          <div class="screenshot-heading">
+            <span class="screenshot-number">03 / RESOLUTION</span>
+            <h3>Issue Resolution Workspace</h3>
+          </div>
+
+          <p class="screenshot-description">
+            The resolution workspace places discrepancy
+            details alongside investigation notes
+            and action controls, allowing users to
+            complete the workflow within one screen.
+          </p>
+
+          <div class="screenshot-frame">
+            <img
+              src="screenshots/resolution-v2.png"
+              alt="SupplySight EX-1042 resolution workspace showing discrepancy details, investigation note field, status controls, and investigation history."
+              loading="lazy"
+              width="1760"
+              height="860">
+          </div>
+
+          <figcaption class="image-caption">
+            Actual SupplySight Resolution Workspace,
+            Version 2.
+          </figcaption>
+        </figure>
+
+        <div class="actions">
+          <a href="index.html" class="btn">
+            Try the Interactive Prototype ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- USER FLOW -->
+    <section class="section" id="flow">
+      <div class="container">
+        <p class="eyebrow">06 / User Flow</p>
+        <h2>A focused path <span class="accent">from issue to resolution.</span></h2>
+
+        <p class="section-intro">
+          The main product journey follows a single
+          inventory exception from identification
+          through documentation and resolution.
+        </p>
+
+        <ol class="flow">
+          <li>
+            <strong>01. Open Operations Overview</strong>
+            <p>Identify an unresolved or high-priority exception.</p>
+          </li>
+
+          <li>
+            <strong>02. Navigate to Exception Management</strong>
+            <p>Search and filter the available records.</p>
+          </li>
+
+          <li>
+            <strong>03. Review the Discrepancy</strong>
+            <p>
+              Compare expected and actual inventory
+              quantities and review the issue status.
+            </p>
+          </li>
+
+          <li>
+            <strong>04. Document the Investigation</strong>
+            <p>Record findings or corrective actions.</p>
+          </li>
+
+          <li>
+            <strong>05. Update and Verify</strong>
+            <p>
+              Resolve the issue and confirm updated
+              information in the dashboard.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- DESIGN RATIONALE -->
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow">07 / Design Decisions</p>
+        <h2>Purpose behind <span class="accent">the interface.</span></h2>
+
+        <div class="decision">
+          <span class="decision-num">01</span>
+          <div>
+            <h3>Information hierarchy</h3>
+            <p>
+              The dashboard presents unresolved and
+              high-priority counts before displaying
+              detailed records.
+            </p>
+            <p>
+              <strong>Rationale:</strong> Help users identify
+              actionable information at a glance.
+            </p>
+          </div>
+        </div>
+
+        <div class="decision">
+          <span class="decision-num">02</span>
+          <div>
+            <h3>Task-focused navigation</h3>
+            <p>
+              The interface separates overview,
+              record management, and detailed
+              investigation into focused views.
+            </p>
+            <p>
+              <strong>Rationale:</strong> Reduce competing
+              information during each stage of the workflow.
+            </p>
+          </div>
+        </div>
+
+        <div class="decision">
+          <span class="decision-num">03</span>
+          <div>
+            <h3>Visual status indicators</h3>
+            <p>
+              Priority and resolution states use
+              visible text labels supported by color.
+            </p>
+            <p>
+              <strong>Rationale:</strong> Improve the ability
+              to distinguish status without relying
+              on color alone.
+            </p>
+          </div>
+        </div>
+
+        <div class="decision">
+          <span class="decision-num">04</span>
+          <div>
+            <h3>Documentation requirements</h3>
+            <p>
+              An investigation note is required before
+              an unresolved exception can be marked Resolved.
+            </p>
+            <p>
+              <strong>Rationale:</strong> Encourage a structured,
+              traceable resolution workflow within the prototype.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ITERATION -->
+    <section class="section" id="iteration">
+      <div class="container">
+        <p class="eyebrow">08 / Design Iteration</p>
+        <h2>Evaluate. Improve. <span class="accent">Verify.</span></h2>
+
+        <p class="section-intro">
+          During functional evaluation of Version 1,
+          I found that investigation notes disappeared
+          after refreshing the browser.
+        </p>
+
+        <p class="section-intro">
+          Version 2 addresses this problem through
+          browser-based storage and adds a Reset Demo
+          control to restore the original sample records.
+        </p>
+
+        <div class="comparison">
+          <article class="version">
+            <span class="version-label">VERSION 1 / BEFORE</span>
+            <h3>Temporary application state</h3>
+            <ul>
+              <li>Investigation notes existed only during the active session.</li>
+              <li>Refreshing restored original inventory records.</li>
+              <li>Previously entered notes disappeared.</li>
+              <li>No Reset Demo control.</li>
+            </ul>
+          </article>
+
+          <article class="version after">
+            <span class="version-label">VERSION 2 / AFTER</span>
+            <h3>Persistent demonstration state</h3>
+            <ul>
+              <li>Investigation notes persist after refresh.</li>
+              <li>Updated exception statuses persist.</li>
+              <li>Reset Demo restores original sample data.</li>
+              <li>Storage behavior is explained to users.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="callout">
+          <strong>Design rationale</strong>
+          <p>
+            Preserving user-entered information reduces
+            unexpected loss of work. Providing a reset
+            option gives reviewers control over the
+            demonstration environment.
+          </p>
+        </div>
+
+        <div class="actions">
+          <a href="prototype-v1.html" class="btn btn-outline">
+            Explore Version 1 ↗
+          </a>
+          <a href="index.html" class="btn">
+            Explore Version 2 ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEST RESULTS -->
+    <section class="section" id="testing">
+      <div class="container">
+        <p class="eyebrow">09 / Verified Results</p>
+        <h2>Improvements supported <span class="accent">by testing.</span></h2>
+
+        <p class="section-intro">
+          The following behaviors were verified
+          through self-conducted functional testing.
+        </p>
+
+        <div class="result-grid">
+          <article class="result">
+            <span class="result-symbol" aria-hidden="true">✓</span>
+            <h3>Investigation Notes</h3>
+            <p>
+              A saved investigation note remained
+              available after the browser refreshed.
+            </p>
+          </article>
+
+          <article class="result">
+            <span class="result-symbol" aria-hidden="true">✓</span>
+            <h3>Status Persistence</h3>
+            <p>
+              Exception EX-1042 remained Resolved
+              after refreshing the browser.
+            </p>
+          </article>
+
+          <article class="result">
+            <span class="result-symbol" aria-hidden="true">✓</span>
+            <h3>Reset Demo</h3>
+            <p>
+              The reset feature restored the original
+              fictional inventory records.
+            </p>
+          </article>
+        </div>
+
+        <div class="callout">
+          <strong>Testing disclosure</strong>
+          <p>
+            These results reflect self-conducted
+            functional testing, not independent
+            usability testing with external participants.
+            No measured efficiency gains are claimed.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCESSIBILITY: SELF-CONDUCTED EVALUATION -->
+    <section class="section" id="accessibility">
+      <div class="container two-column">
+        <div>
+          <p class="eyebrow">10 / Accessibility &amp; Evaluation</p>
+          <h2>Usability beyond <span class="accent">the visuals.</span></h2>
+        </div>
+
+        <div>
+          <p>
+            I completed a self-conducted accessibility review of SupplySight's
+            core investigation workflow. Keyboard navigation and visible focus
+            worked as expected. The tested screens remained usable at 200%
+            browser zoom and a 390px mobile viewport, without reported clipping
+            or unwanted horizontal scrolling.
+          </p>
+
+          <p>
+            Text-based priority and status labels remained understandable
+            without relying on color alone. In the tested workflow, Windows
+            Narrator announced controls and important changes, while the
+            requirement to enter an investigation note before resolving an
+            exception provided clear error prevention and recovery.
+          </p>
+
+          <div class="callout">
+            <strong>Scope and limitations</strong>
+            <p>
+              These findings come from my own task-based checks, not external
+              usability research or a formal accessibility audit. A sample
+              foreground/background color pair was calculated for contrast,
+              but the actual background for every interface element and the
+              broader set of text and controls have not been fully measured.
+              Full WCAG 2.2 conformance is not claimed.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPLEMENTATION -->
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow">11 / Product Delivery</p>
+        <h2>From concept to <span class="accent">functional prototype.</span></h2>
+
+        <p class="section-intro">
+          SupplySight was developed using HTML5,
+          CSS3, and JavaScript, with connected interface
+          screens, filtering, record details, investigation
+          notes, status updates, browser persistence,
+          and reset functionality.
+        </p>
+
+        <div class="actions">
+          <a href="index.html" class="btn">
+            Launch SupplySight ↗
+          </a>
+        </div>
+
+        <div class="callout">
+          <strong>Prototype limitations</strong>
+          <p>
+            SupplySight is an independent concept
+            using fictional sample data. It is not
+            connected to a live enterprise database,
+            and browser storage does not synchronize
+            between devices.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- REFLECTION -->
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow">12 / Reflection</p>
+        <h2>Designing beyond <span class="accent">the screen.</span></h2>
+
+        <div class="two-column">
+          <div>
+            <h3>What I learned</h3>
+            <p>
+              Implementing the initial interface was
+              only one part of the design process.
+              Evaluating it revealed the importance
+              of preserving information and providing
+              predictable application behavior.
+            </p>
+          </div>
+
+          <div>
+            <h3>Future improvements</h3>
+            <p>
+              Future work could include more extensive
+              accessibility evaluation, external user
+              research, additional workflow feedback,
+              and expanded investigation history.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow">Explore the Experience</p>
+        <h2>See SupplySight <span class="accent">in action.</span></h2>
+
+        <p class="section-intro">
+          Explore the interactive product,
+          investigate a sample discrepancy,
+          document an action, and update its status.
+        </p>
+
+        <div class="actions">
+          <a href="index.html" class="btn">
+            Open Working Prototype ↗
+          </a>
+
+          <a href="../index.html#work" class="btn btn-outline">
+            Return to Portfolio
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>© Naja Gardner. Independent digital product concept.</p>
+      <a href="../index.html" class="back">
+        Back to Portfolio ↑
+      </a>
+    </div>
+  </footer>
+
+</body>
+</html>
