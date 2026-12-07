@@ -1,0 +1,597 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SecureMeter is an interactive password strength visualizer built with HTML, CSS, and JavaScript.">
+  <title>SecureMeter | Password Strength Visualizer</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #0b1020;
+      --surface: #161e32;
+      --surface-alt: #101a2c;
+      --border: #34415d;
+      --text: #f8fafc;
+      --muted: #b5c1d4;
+      --accent: #7dd3fc;
+      --inactive: #34415b;
+      --weak: #fb7185;
+      --fair: #fb923c;
+      --moderate: #facc15;
+      --strong: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 10%, #14345a, transparent 40%),
+        radial-gradient(circle at 85% 90%, #1a2451, transparent 40%),
+        var(--background);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app {
+      width: min(100%, 560px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border: 1px solid #477da8;
+      border-radius: 14px;
+      background: #152c46;
+      color: var(--accent);
+      font-size: 25px;
+      font-weight: 800;
+    }
+
+    .brand-name {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+    }
+
+    .brand-caption {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .panel {
+      padding: 32px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: var(--surface);
+      box-shadow: 0 24px 65px #0005;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(29px, 5vw, 38px);
+      letter-spacing: -1.3px;
+      line-height: 1.15;
+    }
+
+    .intro {
+      margin: 14px 0 28px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .input-wrap {
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      border: 1px solid #52647f;
+      border-radius: 12px;
+      background: #0e1729;
+    }
+
+    .input-wrap:focus-within {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    input {
+      width: 100%;
+      min-width: 0;
+      padding: 17px 15px;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text);
+    }
+
+    input::placeholder {
+      color: #91a0b7;
+    }
+
+    .show-btn {
+      flex-shrink: 0;
+      margin-right: 8px;
+      padding: 10px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .show-btn:hover {
+      background: #253750;
+    }
+
+    .strength-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-top: 26px;
+      font-size: 14px;
+    }
+
+    .strength-name {
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .meter {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .segment {
+      height: 9px;
+      border-radius: 10px;
+      background: var(--inactive);
+      transition: background-color 0.2s;
+    }
+
+    .feedback {
+      min-height: 44px;
+      margin: 15px 0 21px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .checklist {
+      padding: 21px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface-alt);
+    }
+
+    .checklist h2 {
+      margin: 0 0 17px;
+      font-size: 15px;
+    }
+
+    .requirements {
+      display: grid;
+      gap: 13px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .requirements li {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: #cbd5e1;
+      font-size: 13px;
+    }
+
+    .indicator {
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border: 1px solid #64748b;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .met .indicator {
+      border-color: var(--strong);
+      background: #064e3b;
+      color: #a7f3d0;
+    }
+
+    .met .indicator::before {
+      content: "✓";
+    }
+
+    .reset-btn {
+      width: 100%;
+      margin-top: 24px;
+      padding: 14px;
+      border: 1px solid #60708a;
+      border-radius: 12px;
+      background: #25334d;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .reset-btn:hover {
+      background: #344662;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .privacy {
+      margin: 22px 0 0;
+      color: #bac8d9;
+      font-size: 12px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    footer {
+      margin-top: 23px;
+      color: #a7b5ca;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 480px) {
+      .panel {
+        padding: 24px 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .segment {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="app">
+    <header class="brand">
+      <div class="brand-mark" aria-hidden="true">S</div>
+      <div>
+        <div class="brand-name">SecureMeter</div>
+        <div class="brand-caption">Interactive Security Tools</div>
+      </div>
+    </header>
+
+    <section class="panel" aria-labelledby="page-title">
+      <p class="eyebrow">Password Security</p>
+
+      <h1 id="page-title">How strong is your password?</h1>
+
+      <p class="intro">
+        Explore how password length, character variety, and
+        predictable patterns affect a basic strength estimate.
+      </p>
+
+      <label for="password">Try a sample password</label>
+
+      <div class="input-wrap">
+        <input
+          id="password"
+          type="password"
+          placeholder="Enter a test password"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          aria-describedby="privacy-notice"
+        >
+
+        <button
+          id="visibility"
+          class="show-btn"
+          type="button"
+          aria-label="Show password"
+          aria-pressed="false"
+        >
+          Show
+        </button>
+      </div>
+
+      <div class="strength-top">
+        <span>Estimated strength</span>
+        <span id="strength-name" class="strength-name">
+          Not tested
+        </span>
+      </div>
+
+      <div
+        id="strength-meter"
+        class="meter"
+        role="meter"
+        aria-label="Estimated password strength"
+        aria-valuemin="0"
+        aria-valuemax="4"
+        aria-valuenow="0"
+        aria-valuetext="Not tested"
+      >
+        <span class="segment"></span>
+        <span class="segment"></span>
+        <span class="segment"></span>
+        <span class="segment"></span>
+      </div>
+
+      <p
+        id="feedback"
+        class="feedback"
+        role="status"
+        aria-live="polite"
+      >
+        Enter a sample password to see feedback.
+      </p>
+
+      <section class="checklist" aria-labelledby="requirements-title">
+        <h2 id="requirements-title">Password characteristics</h2>
+
+        <ul class="requirements">
+          <li id="length">
+            <span class="indicator" aria-hidden="true"></span>
+            At least 12 characters
+          </li>
+
+          <li id="lower">
+            <span class="indicator" aria-hidden="true"></span>
+            Lowercase letters
+          </li>
+
+          <li id="upper">
+            <span class="indicator" aria-hidden="true"></span>
+            Uppercase letters
+          </li>
+
+          <li id="number">
+            <span class="indicator" aria-hidden="true"></span>
+            Numbers
+          </li>
+
+          <li id="symbol">
+            <span class="indicator" aria-hidden="true"></span>
+            Special characters
+          </li>
+        </ul>
+      </section>
+
+      <button id="reset" class="reset-btn" type="button">
+        Reset Visualizer
+      </button>
+
+      <p id="privacy-notice" class="privacy">
+        Educational demo. Use fictional test passwords only.
+        Input is processed locally in your browser and is
+        not saved or transmitted by this page.
+        This meter cannot verify whether a password is secure.
+      </p>
+    </section>
+
+    <footer>
+      SecureMeter © 2026 | Front-End Development Project
+    </footer>
+  </main>
+
+  <script>
+    const passwordInput = document.getElementById("password");
+    const visibilityButton = document.getElementById("visibility");
+    const resetButton = document.getElementById("reset");
+    const strengthName = document.getElementById("strength-name");
+    const strengthMeter = document.getElementById("strength-meter");
+    const feedback = document.getElementById("feedback");
+    const segments = document.querySelectorAll(".segment");
+
+    const checks = {
+      length: value => value.length >= 12,
+      lower: value => /[a-z]/.test(value),
+      upper: value => /[A-Z]/.test(value),
+      number: value => /[0-9]/.test(value),
+      symbol: value => /[^A-Za-z0-9]/.test(value)
+    };
+
+    const levels = [
+      {
+        label: "Not tested",
+        color: "var(--inactive)",
+        message: "Enter a sample password to see feedback."
+      },
+      {
+        label: "Very weak",
+        color: "var(--weak)",
+        message: "This example is short or predictable. Try a longer, less predictable passphrase."
+      },
+      {
+        label: "Weak",
+        color: "var(--fair)",
+        message: "Consider increasing the length and avoiding familiar patterns."
+      },
+      {
+        label: "Moderate",
+        color: "var(--moderate)",
+        message: "Good progress. Additional length and unpredictability can improve this example."
+      },
+      {
+        label: "Strong",
+        color: "var(--strong)",
+        message: "This example meets several basic checks, but a high rating does not guarantee security."
+      }
+    ];
+
+    function getStrength(value, results) {
+      if (!value) return 0;
+
+      const variety = [
+        results.lower,
+        results.upper,
+        results.number,
+        results.symbol
+      ].filter(Boolean).length;
+
+      const commonPatterns =
+        /password|qwerty|letmein|admin|welcome|123456|abcdef/i;
+
+      const repeatedCharacters = /(.)\1{3,}/;
+      const sequences = /1234|4321|abcd|dcba|qwer/i;
+
+      if (
+        commonPatterns.test(value) ||
+        repeatedCharacters.test(value) ||
+        sequences.test(value)
+      ) {
+        return 1;
+      }
+
+      if (value.length < 8) return 1;
+      if (value.length < 12) return 2;
+
+      if (value.length >= 16 && variety >= 3) return 4;
+      if (value.length >= 12 && variety >= 3) return 3;
+      if (value.length >= 20 && variety >= 2) return 4;
+      if (value.length >= 16 && variety >= 2) return 3;
+
+      return 2;
+    }
+
+    function updateMeter() {
+      const value = passwordInput.value;
+
+      const results = Object.fromEntries(
+        Object.entries(checks).map(([key, test]) => [
+          key,
+          test(value)
+        ])
+      );
+
+      for (const [key, passed] of Object.entries(results)) {
+        document.getElementById(key).classList.toggle(
+          "met",
+          passed
+        );
+      }
+
+      const score = getStrength(value, results);
+      const level = levels[score];
+
+      strengthName.textContent = level.label;
+      strengthName.style.color =
+        score ? level.color : "var(--muted)";
+
+      segments.forEach((segment, index) => {
+        segment.style.backgroundColor =
+          index < score ? level.color : "var(--inactive)";
+      });
+
+      strengthMeter.setAttribute(
+        "aria-valuenow",
+        String(score)
+      );
+
+      strengthMeter.setAttribute(
+        "aria-valuetext",
+        level.label
+      );
+
+      feedback.textContent = level.message;
+    }
+
+    function toggleVisibility() {
+      const visible = passwordInput.type === "text";
+
+      passwordInput.type = visible ? "password" : "text";
+
+      visibilityButton.textContent =
+        visible ? "Show" : "Hide";
+
+      visibilityButton.setAttribute(
+        "aria-label",
+        visible ? "Show password" : "Hide password"
+      );
+
+      visibilityButton.setAttribute(
+        "aria-pressed",
+        String(!visible)
+      );
+
+      passwordInput.focus();
+    }
+
+    function resetVisualizer() {
+      passwordInput.value = "";
+      passwordInput.type = "password";
+
+      visibilityButton.textContent = "Show";
+      visibilityButton.setAttribute(
+        "aria-label",
+        "Show password"
+      );
+      visibilityButton.setAttribute(
+        "aria-pressed",
+        "false"
+      );
+
+      updateMeter();
+      passwordInput.focus();
+    }
+
+    passwordInput.addEventListener("input", updateMeter);
+    visibilityButton.addEventListener("click", toggleVisibility);
+    resetButton.addEventListener("click", resetVisualizer);
+
+    updateMeter();
+  </script>
+</body>
+</html>
