@@ -892,15 +892,11 @@ h2 {
 /* SCROLL REVEAL ANIMATIONS */
 
 .js .reveal {
-  opacity: 0;
   transform: translateY(35px);
-  transition:
-    opacity .8s ease,
-    transform .8s cubic-bezier(.2, .8, .2, 1);
+  transition: transform .8s cubic-bezier(.2, .8, .2, 1);
 }
 
 .js .reveal.visible {
-  opacity: 1;
   transform: translateY(0);
 }
 
@@ -1061,7 +1057,6 @@ h2 {
   }
 
   .js .reveal {
-    opacity: 1;
     transform: none;
   }
 }
